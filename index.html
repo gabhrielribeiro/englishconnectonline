@@ -50,14 +50,17 @@ function shell(s){app.innerHTML=header()+s+'<footer>EnglishConnect Online · Apr
 function home(){shell('<main><section class="hero"><div><div class="eyebrow">Seu próximo passo começa aqui</div><h1>Aprenda inglês com <span>confiança.</span></h1><p>Aulas práticas, vocabulário e diálogos para desenvolver sua compreensão e se comunicar melhor em inglês.</p></div><img src="https://images.unsplash.com/photo-1456324504439-367cee3b3c32?auto=format&fit=crop&w=1100&q=85" alt="Materiais de estudo"></section><div class="section-head"><div><div class="eyebrow">Aprenda e pratique</div><h2>Cursos e Materiais</h2></div><p style="color:var(--muted)">Escolha por onde começar seus estudos.</p></div><section class="grid"><article class="card" onclick="location.hash=\'#/curso\'"><div class="cover"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1000&q=85" alt="Sala de aula"><span class="tag">CURSO ONLINE</span></div><div class="card-info"><div><h3>EnglishConnect</h3><p>Aulas, vocabulário e diálogos práticos</p></div><span class="arrow">↗</span></div></article><article class="card" onclick="location.hash=\'#/material\'"><div class="cover"><img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1000&q=85" alt="Livro aberto"><span class="tag">MATERIAL DE APOIO</span></div><div class="card-info"><div><h3>EnglishConnect AI</h3><p>Material complementar de aprendizagem</p></div><span class="arrow">↗</span></div></article></section></main>')}
 function course(){shell('<main><section class="page-top"><a class="back" href="#/">← Voltar para início</a><div class="eyebrow">Seu curso</div><h1 class="page-title">EnglishConnect</h1><p class="intro">Escolha uma aula e avance no seu aprendizado. Cada unidade combina vocabulário e conversas do dia a dia.</p></section><section class="lessons">'+lessons.map(l=>'<article class="lesson" onclick="location.hash=\'#/aula/'+l.id+'\'"><span class="num">'+String(l.id).padStart(2,"0")+'</span><div><h3>Aula '+String(l.id).padStart(2,"0")+' – '+l.title+'</h3><p>'+l.pt+'</p></div><span class="arrow">→</span></article>').join("")+'</section></main>')}
 function audioButton(text){
- const encoded=encodeURIComponent(text);
- return '<button class="speak-btn" type="button" aria-label="Ouvir pronúncia" title="Ouvir pronúncia" onclick="speakEnglish(\''+encoded+'\')">🔊</button>'
+ const safe=text.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+ return '<button class="speak-btn" type="button" aria-label="Ouvir pronúncia" title="Ouvir pronúncia" data-speak="'+safe+'">🔊</button>'
 }
 function panel(l){
  return tab==="words"?'<h3>Palavras e expressões</h3>'+l.words.map(w=>'<div class="word"><div class="word-main"><b>'+w[0]+'</b><small>'+w[1]+'</small></div>'+audioButton(w[0])+'</div>').join(""):'<h3>Pratique o diálogo</h3>'+l.dialogue.map(d=>'<div class="dialogue"><div class="dialogue-main"><b>'+d[0]+'</b><small>'+d[1]+'</small></div>'+audioButton(d[0])+'</div>').join("")
 }
-window.speakEnglish=(encoded)=>{
- const text=decodeURIComponent(encoded);
+app.addEventListener("click",(event)=>{
+ const button=event.target.closest("[data-speak]");
+ if(button) speakEnglish(button.getAttribute("data-speak"));
+});
+window.speakEnglish=(text)=>{
  if(!('speechSynthesis' in window)){alert('Seu navegador não oferece reprodução de voz.');return}
  window.speechSynthesis.cancel();
  const utterance=new SpeechSynthesisUtterance(text);
