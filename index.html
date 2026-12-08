@@ -29,7 +29,7 @@ main{width:min(1080px,88%);margin:auto;min-height:75vh}.hero{padding:65px 0 45px
 .recorded-audio{margin-top:13px;padding-top:12px;border-top:1px solid #e5e9f5}.recorded-audio strong{font-size:11px}.recorded-audio audio{margin-top:7px}.recorded-audio a{display:inline-block;margin-top:8px}
 @keyframes pulse{50%{opacity:.45}}
 .content{padding:20px}.tabs{display:flex;gap:6px;background:#f3f5fa;padding:5px;border-radius:11px}.tab{flex:1;border:0;background:transparent;color:var(--muted);padding:11px;border-radius:8px;font-size:13px;font-weight:700}.tab.active{background:#fff;color:var(--blue);box-shadow:0 2px 8px #17213b12}
-.content h3{font:800 17px Manrope;margin:20px 0 13px}.word,.dialogue{padding:12px;border:1px solid #edf0f6;border-radius:10px;margin-bottom:8px}.word{display:flex;justify-content:space-between;gap:12px}.word b,.dialogue b{font-size:13px}.word small,.dialogue small{display:block;color:var(--muted);margin-top:4px;font-size:12px}.kind{font-size:10px;color:var(--blue);background:var(--pale);padding:5px 8px;border-radius:7px;height:max-content}
+.content h3{font:800 17px Manrope;margin:20px 0 13px}.word,.dialogue{padding:12px;border:1px solid #edf0f6;border-radius:10px;margin-bottom:8px}.word{display:flex;justify-content:space-between;gap:12px}.word b,.dialogue b{font-size:13px}.word small,.dialogue small{display:block;color:var(--muted);margin-top:4px;font-size:12px}.word-main,.dialogue-main{min-width:0;flex:1}.speak-btn{flex:0 0 36px;width:36px;height:36px;border:0;border-radius:10px;background:var(--pale);color:var(--blue);display:grid;place-items:center;font-size:17px}.speak-btn:hover{background:#dfe5ff}
 .about{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;margin:10px 0 70px;max-width:750px;color:var(--muted);line-height:1.8}.about h2{font:800 21px Manrope;color:var(--ink)}
 footer{text-align:center;border-top:1px solid var(--line);padding:24px;color:#929bb0;font-size:12px}
 @media(max-width:720px){header{flex-wrap:wrap;padding:14px 6%}.headright{width:100%;justify-content:space-between;gap:12px}.nav{gap:17px}.hero{grid-template-columns:1fr;padding:42px 0 25px}.hero img{height:190px}.grid,.lesson-layout{grid-template-columns:1fr}.cover{height:185px}.page-title{font-size:33px}.section-head{display:block}.section-head p{font-size:13px}.lesson-img{height:210px}}
@@ -49,7 +49,24 @@ function header(){return '<header><a class="brand" href="#/"><span class="logo">
 function shell(s){app.innerHTML=header()+s+'<footer>EnglishConnect Online · Aprenda inglês no seu ritmo</footer>'}
 function home(){shell('<main><section class="hero"><div><div class="eyebrow">Seu próximo passo começa aqui</div><h1>Aprenda inglês com <span>confiança.</span></h1><p>Aulas práticas, vocabulário e diálogos para desenvolver sua compreensão e se comunicar melhor em inglês.</p></div><img src="https://images.unsplash.com/photo-1456324504439-367cee3b3c32?auto=format&fit=crop&w=1100&q=85" alt="Materiais de estudo"></section><div class="section-head"><div><div class="eyebrow">Aprenda e pratique</div><h2>Cursos e Materiais</h2></div><p style="color:var(--muted)">Escolha por onde começar seus estudos.</p></div><section class="grid"><article class="card" onclick="location.hash=\'#/curso\'"><div class="cover"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1000&q=85" alt="Sala de aula"><span class="tag">CURSO ONLINE</span></div><div class="card-info"><div><h3>EnglishConnect</h3><p>Aulas, vocabulário e diálogos práticos</p></div><span class="arrow">↗</span></div></article><article class="card" onclick="location.hash=\'#/material\'"><div class="cover"><img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1000&q=85" alt="Livro aberto"><span class="tag">MATERIAL DE APOIO</span></div><div class="card-info"><div><h3>EnglishConnect AI</h3><p>Material complementar de aprendizagem</p></div><span class="arrow">↗</span></div></article></section></main>')}
 function course(){shell('<main><section class="page-top"><a class="back" href="#/">← Voltar para início</a><div class="eyebrow">Seu curso</div><h1 class="page-title">EnglishConnect</h1><p class="intro">Escolha uma aula e avance no seu aprendizado. Cada unidade combina vocabulário e conversas do dia a dia.</p></section><section class="lessons">'+lessons.map(l=>'<article class="lesson" onclick="location.hash=\'#/aula/'+l.id+'\'"><span class="num">'+String(l.id).padStart(2,"0")+'</span><div><h3>Aula '+String(l.id).padStart(2,"0")+' – '+l.title+'</h3><p>'+l.pt+'</p></div><span class="arrow">→</span></article>').join("")+'</section></main>')}
-function panel(l){return tab==="words"?'<h3>Palavras e expressões</h3>'+l.words.map(w=>'<div class="word"><div><b>'+w[0]+'</b><small>'+w[1]+'</small></div><span class="kind">'+w[2]+'</span></div>').join(""):'<h3>Pratique o diálogo</h3>'+l.dialogue.map(d=>'<div class="dialogue"><b>'+d[0]+'</b><small>'+d[1]+'</small></div>').join("")}
+function audioButton(text){
+ const encoded=encodeURIComponent(text);
+ return '<button class="speak-btn" type="button" aria-label="Ouvir pronúncia" title="Ouvir pronúncia" onclick="speakEnglish(\''+encoded+'\')">🔊</button>'
+}
+function panel(l){
+ return tab==="words"?'<h3>Palavras e expressões</h3>'+l.words.map(w=>'<div class="word"><div class="word-main"><b>'+w[0]+'</b><small>'+w[1]+'</small></div>'+audioButton(w[0])+'</div>').join(""):'<h3>Pratique o diálogo</h3>'+l.dialogue.map(d=>'<div class="dialogue"><div class="dialogue-main"><b>'+d[0]+'</b><small>'+d[1]+'</small></div>'+audioButton(d[0])+'</div>').join("")
+}
+window.speakEnglish=(encoded)=>{
+ const text=decodeURIComponent(encoded);
+ if(!('speechSynthesis' in window)){alert('Seu navegador não oferece reprodução de voz.');return}
+ window.speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang='en-US';utterance.rate=0.88;
+ const voices=window.speechSynthesis.getVoices();
+ const voice=voices.find(v=>v.lang&&v.lang.toLowerCase()==='en-us')||voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith('en-'));
+ if(voice)utterance.voice=voice;
+ window.speechSynthesis.speak(utterance);
+};
 function lesson(id){
  const l=lessons.find(x=>x.id===Number(id));
  if(!l)return course();
